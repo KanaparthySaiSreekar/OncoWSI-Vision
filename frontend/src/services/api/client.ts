@@ -3,7 +3,7 @@
  * Axios configuration and interceptors
  */
 
-import axios, { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios';
+import axios, { type AxiosInstance, AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import { API_CONFIG, SECURITY_CONFIG } from '../../constants/config';
 
 class ApiClient {

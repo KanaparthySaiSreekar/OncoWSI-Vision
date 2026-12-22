@@ -4,7 +4,7 @@
  */
 
 import { apiClient } from './client';
-import { Workspace, Session } from '../../types';
+import type { Workspace, Session } from '../../types';
 
 export const workspaceApi = {
   /**

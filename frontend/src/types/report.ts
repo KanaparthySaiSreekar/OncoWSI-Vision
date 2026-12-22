@@ -40,11 +40,11 @@ export interface Report {
     averageConfidence: number;
   };
   frequencyTable: BiomarkerFrequencyTable[];
-  heatmapData?: any;
+  heatmapData?: unknown;
   rois?: {
     id: string;
     name: string;
-    statistics: any;
+    statistics: unknown;
   }[];
   sections: ReportSection[];
   metadata: {

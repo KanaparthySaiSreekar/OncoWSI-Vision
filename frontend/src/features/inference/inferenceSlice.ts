@@ -3,8 +3,8 @@
  * State management for biomarker inference
  */
 
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import { InferenceJob, InferenceStatus, ModelMetadata, InferenceConfig } from '../../types';
+import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
+import { type InferenceJob, InferenceStatus, type ModelMetadata, type InferenceConfig } from '../../types';
 import { inferenceApi } from '../../services/api/inference';
 
 interface InferenceState {

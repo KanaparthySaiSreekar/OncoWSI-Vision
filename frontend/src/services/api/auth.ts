@@ -4,7 +4,7 @@
  */
 
 import { apiClient } from './client';
-import { User, LoginCredentials } from '../../types';
+import type { User, LoginCredentials } from '../../types';
 
 export const authApi = {
   /**

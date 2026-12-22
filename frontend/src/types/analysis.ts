@@ -3,6 +3,8 @@
  * ROI selection, region statistics, and analysis tools
  */
 
+import type { BoundingBox, Point } from './detection';
+
 export enum ROIShape {
   RECTANGLE = 'rectangle',
   POLYGON = 'polygon',
@@ -21,18 +23,6 @@ export interface ROI {
   areaUnit: 'pixels' | 'mm2';
   createdAt: string;
   color: string;
-}
-
-export interface Point {
-  x: number;
-  y: number;
-}
-
-export interface BoundingBox {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
 }
 
 export interface RegionStatistics {

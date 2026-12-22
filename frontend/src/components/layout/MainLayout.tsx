@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
-import { FiHome, FiUpload, FiActivity, FiFileText, FiFolderOpen, FiUser, FiLogOut } from 'react-icons/fi';
+import { FiHome, FiUpload, FiActivity, FiFileText, FiFolder, FiUser, FiLogOut } from 'react-icons/fi';
 import { useAppDispatch, useAppSelector } from '../../hooks/redux';
 import { logout } from '../../features/auth/authSlice';
 import { ROUTES } from '../../constants/routes';
@@ -26,7 +26,7 @@ export const MainLayout: React.FC = () => {
     { icon: FiUpload, label: 'Upload', path: ROUTES.SLIDE_UPLOAD },
     { icon: FiActivity, label: 'Inference', path: ROUTES.INFERENCE },
     { icon: FiFileText, label: 'Reports', path: ROUTES.REPORTS },
-    { icon: FiFolderOpen, label: 'Workspaces', path: ROUTES.WORKSPACES },
+    { icon: FiFolder, label: 'Workspaces', path: ROUTES.WORKSPACES },
   ];
 
   return (

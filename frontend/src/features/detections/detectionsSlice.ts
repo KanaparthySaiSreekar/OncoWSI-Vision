@@ -3,8 +3,8 @@
  * State management for biomarker detections and visualization
  */
 
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import { Detection, DetectionLayer, DetectionStatistics, VisualizationSettings } from '../../types';
+import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
+import type { Detection, DetectionLayer, DetectionStatistics, VisualizationSettings } from '../../types';
 import { detectionsApi } from '../../services/api/detections';
 
 interface DetectionsState {

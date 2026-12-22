@@ -4,7 +4,7 @@
  */
 
 import { apiClient } from './client';
-import { Slide, SlideValidation } from '../../types';
+import type { Slide, SlideValidation } from '../../types';
 
 export interface UploadProgressCallback {
   (progress: {

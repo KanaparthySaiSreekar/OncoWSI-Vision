@@ -3,8 +3,8 @@
  * State management for WSI slides
  */
 
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import { Slide, SlideStatus, SlideUploadProgress } from '../../types';
+import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
+import { type Slide, SlideStatus, type SlideUploadProgress } from '../../types';
 import { slidesApi } from '../../services/api/slides';
 
 interface SlidesState {

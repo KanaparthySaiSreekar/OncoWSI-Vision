@@ -6,7 +6,7 @@
 import React, { useEffect, useRef, useCallback } from 'react';
 import OpenSeadragon from 'openseadragon';
 import { useAppSelector } from '../../hooks/redux';
-import { Detection, DetectionShape } from '../../types';
+import { DetectionShape } from '../../types';
 import { VISUALIZATION_CONFIG } from '../../constants/config';
 
 interface DetectionOverlayProps {
@@ -19,7 +19,6 @@ export const DetectionOverlay: React.FC<DetectionOverlayProps> = ({
   slideId,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const overlayRef = useRef<OpenSeadragon.Overlay | null>(null);
 
   const detections = useAppSelector(state => state.detections.detections[slideId] || []);
   const layers = useAppSelector(state => state.detections.layers[slideId] || []);
@@ -32,8 +31,6 @@ export const DetectionOverlay: React.FC<DetectionOverlayProps> = ({
     // Clear canvas
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Get viewport bounds for culling
-    const viewportBounds = viewer.viewport.getBounds();
     const imageSize = viewer.world.getItemAt(0)?.getContentSize();
     if (!imageSize) return;
 
@@ -126,13 +123,11 @@ export const DetectionOverlay: React.FC<DetectionOverlayProps> = ({
     canvasRef.current = canvas;
 
     // Add as OpenSeadragon overlay
-    const overlay = viewer.addOverlay({
+    viewer.addOverlay({
       element: canvas,
       location: new OpenSeadragon.Rect(0, 0, 1, 1),
       placement: OpenSeadragon.Placement.TOP_LEFT,
     });
-
-    overlayRef.current = overlay as any;
 
     // Redraw on viewport change
     const updateHandler = () => {
@@ -156,9 +151,7 @@ export const DetectionOverlay: React.FC<DetectionOverlayProps> = ({
     // Cleanup
     return () => {
       viewer.removeHandler('animation', updateHandler);
-      if (overlayRef.current) {
-        viewer.removeOverlay(canvas);
-      }
+      viewer.removeOverlay(canvas);
     };
   }, [viewer, drawDetections]);
 

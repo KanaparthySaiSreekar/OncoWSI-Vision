@@ -3,8 +3,8 @@
  * State management for workspaces and sessions
  */
 
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import { Workspace, Session, ViewerState } from '../../types';
+import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
+import type { Workspace, Session, ViewerState } from '../../types';
 import { workspaceApi } from '../../services/api/workspace';
 
 interface WorkspaceState {

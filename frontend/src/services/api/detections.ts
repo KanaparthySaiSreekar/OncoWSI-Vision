@@ -4,7 +4,7 @@
  */
 
 import { apiClient } from './client';
-import { Detection, DetectionStatistics } from '../../types';
+import type { Detection, DetectionStatistics } from '../../types';
 
 export const detectionsApi = {
   /**

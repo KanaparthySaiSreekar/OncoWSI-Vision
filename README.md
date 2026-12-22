@@ -8,8 +8,6 @@ A React front end for looking at whole-slide pathology images and reviewing AI b
 
 **This repository is the front end only.** The interface, state management and API client are written, against the backend described in [docs/API_SPEC.md](docs/API_SPEC.md). That backend and the detection models are not included, so login, upload and inference need a server that implements the spec.
 
-**Known issue:** `npm run build` stops on strict TypeScript errors such as unused imports.
-
 ## What the interface covers
 
 - **Viewer:** deep-zoom slides with OpenSeadragon, detection and region overlays

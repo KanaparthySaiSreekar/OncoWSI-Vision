@@ -4,14 +4,14 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { FiPlay, FiPause, FiX, FiRefreshCw } from 'react-icons/fi';
+import { FiPlay, FiX } from 'react-icons/fi';
 import { useAppDispatch, useAppSelector } from '../../hooks/redux';
 import {
   fetchModels,
   createInferenceJob,
   cancelInferenceJob,
 } from '../../features/inference/inferenceSlice';
-import { InferenceStatus, InferenceConfig } from '../../types';
+import { InferenceStatus, type InferenceConfig } from '../../types';
 import { wsClient } from '../../services/websocket/client';
 import { updateJobProgress, updateJobStatus } from '../../features/inference/inferenceSlice';
 import './InferenceConsole.css';

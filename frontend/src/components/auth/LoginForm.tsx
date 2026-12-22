@@ -27,8 +27,9 @@ export const LoginForm: React.FC = () => {
     try {
       await dispatch(login({ email, password })).unwrap();
       navigate(ROUTES.HOME);
-    } catch (err: any) {
-      setError(err.message || 'Login failed. Please check your credentials.');
+    } catch (err) {
+      const message = typeof err === 'string' ? err : (err as Error | undefined)?.message;
+      setError(message || 'Login failed. Please check your credentials.');
     } finally {
       setLoading(false);
     }

@@ -4,7 +4,7 @@
  */
 
 import { apiClient } from './client';
-import { InferenceJob, InferenceBatch, ModelMetadata, InferenceConfig } from '../../types';
+import type { InferenceJob, InferenceBatch, ModelMetadata, InferenceConfig } from '../../types';
 
 export const inferenceApi = {
   /**

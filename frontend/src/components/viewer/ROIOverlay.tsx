@@ -5,7 +5,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import OpenSeadragon from 'openseadragon';
-import { ROI, ROIShape } from '../../types';
+import { type ROI, ROIShape } from '../../types';
 
 interface ROIOverlayProps {
   viewer: OpenSeadragon.Viewer;
@@ -17,7 +17,6 @@ interface ROIOverlayProps {
 
 export const ROIOverlay: React.FC<ROIOverlayProps> = ({
   viewer,
-  slideId,
   rois = [],
   selectedROIId = null,
   onROISelect,

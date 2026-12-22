@@ -39,7 +39,7 @@ export interface Detection {
   tileX: number;
   tileY: number;
   level: number;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 export interface DetectionLayer {

@@ -5,8 +5,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import OpenSeadragon from 'openseadragon';
-import { VIEWER_CONFIG } from '../../constants/config';
-import { Slide } from '../../types';
+import { VIEWER_CONFIG, PERFORMANCE_CONFIG } from '../../constants/config';
+import type { Slide } from '../../types';
 import { DetectionOverlay } from './DetectionOverlay';
 import { ROIOverlay } from './ROIOverlay';
 import './WSIViewer.css';
@@ -27,8 +27,8 @@ export const WSIViewer: React.FC<WSIViewerProps> = ({
   className = '',
 }) => {
   const viewerRef = useRef<HTMLDivElement>(null);
-  const osdViewerRef = useRef<OpenSeadragon.Viewer | null>(null);
-  const [isReady, setIsReady] = useState(false);
+  // Set once the slide is open, so the overlays only render on a usable viewer
+  const [openViewer, setOpenViewer] = useState<OpenSeadragon.Viewer | null>(null);
 
   useEffect(() => {
     if (!viewerRef.current || !slide.metadata) return;
@@ -84,26 +84,24 @@ export const WSIViewer: React.FC<WSIViewerProps> = ({
     });
 
     viewer.addHandler('open', () => {
-      setIsReady(true);
+      setOpenViewer(viewer);
     });
 
-    viewer.addHandler('tile-loaded', (event: any) => {
+    viewer.addHandler('tile-loaded', (event) => {
       // Track tile loading performance
-      if (event.tiledImage && event.tile) {
-        const loadTime = Date.now() - event.tile.loadingTime;
-        if (loadTime > VIEWER_CONFIG.MAX_TILE_LOAD_TIME) {
+      const { loadingTime } = event.tile as OpenSeadragon.Tile & { loadingTime?: number };
+      if (loadingTime !== undefined) {
+        const loadTime = Date.now() - loadingTime;
+        if (loadTime > PERFORMANCE_CONFIG.MAX_TILE_LOAD_TIME) {
           console.warn(`Tile load time exceeded: ${loadTime}ms`);
         }
       }
     });
 
-    osdViewerRef.current = viewer;
-
     // Cleanup
     return () => {
+      setOpenViewer(null);
       viewer.destroy();
-      osdViewerRef.current = null;
-      setIsReady(false);
     };
   }, [slide, onViewportChange]);
 
@@ -111,18 +109,18 @@ export const WSIViewer: React.FC<WSIViewerProps> = ({
     <div className={`wsi-viewer-container ${className}`}>
       <div ref={viewerRef} className="wsi-viewer" />
 
-      {isReady && osdViewerRef.current && (
+      {openViewer && (
         <>
           {showDetections && (
             <DetectionOverlay
-              viewer={osdViewerRef.current}
+              viewer={openViewer}
               slideId={slide.id}
             />
           )}
 
           {showROIs && (
             <ROIOverlay
-              viewer={osdViewerRef.current}
+              viewer={openViewer}
               slideId={slide.id}
             />
           )}

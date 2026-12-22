@@ -4,10 +4,9 @@
  */
 
 import React, { useState } from 'react';
-import { FiDownload, FiFileText, FiSettings } from 'react-icons/fi';
+import { FiDownload, FiFileText } from 'react-icons/fi';
 import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
-import { Report, ReportFormat, ReportExportOptions } from '../../types';
+import { type Report, ReportFormat } from '../../types';
 import './ReportGenerator.css';
 
 interface ReportGeneratorProps {
@@ -16,11 +15,7 @@ interface ReportGeneratorProps {
   report?: Report;
 }
 
-export const ReportGenerator: React.FC<ReportGeneratorProps> = ({
-  slideId,
-  jobId,
-  report,
-}) => {
+export const ReportGenerator: React.FC<ReportGeneratorProps> = ({ report }) => {
   const [exportFormat, setExportFormat] = useState<ReportFormat>(ReportFormat.PDF);
   const [anonymize, setAnonymize] = useState(false);
   const [includeHeatmap, setIncludeHeatmap] = useState(true);

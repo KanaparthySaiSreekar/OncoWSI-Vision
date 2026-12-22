@@ -73,5 +73,5 @@ export interface AuditLog {
   resourceId: string;
   timestamp: string;
   ipAddress: string;
-  details?: Record<string, any>;
+  details?: Record<string, unknown>;
 }

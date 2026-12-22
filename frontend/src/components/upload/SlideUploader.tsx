@@ -21,7 +21,7 @@ export const SlideUploader: React.FC = () => {
   const uploadProgress = useAppSelector(state => state.slides.uploadProgress);
   const [files, setFiles] = useState<FileWithPreview[]>([]);
 
-  const validateFile = (file: File): string | null => {
+  const validateFile = (file: File): string | undefined => {
     // Check file size
     if (file.size > STORAGE_CONFIG.MAX_UPLOAD_SIZE) {
       return `File too large. Max size: ${STORAGE_CONFIG.MAX_UPLOAD_SIZE / (1024 ** 3)}GB`;
@@ -33,7 +33,7 @@ export const SlideUploader: React.FC = () => {
       return `Invalid format. Allowed: ${STORAGE_CONFIG.ALLOWED_FORMATS.join(', ')}`;
     }
 
-    return null;
+    return undefined;
   };
 
   const onDrop = useCallback((acceptedFiles: File[]) => {

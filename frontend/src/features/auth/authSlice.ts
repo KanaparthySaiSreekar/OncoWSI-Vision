@@ -3,8 +3,8 @@
  * State management for authentication and authorization
  */
 
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import { User, AuthState, LoginCredentials, Permission } from '../../types';
+import { createSlice, createAsyncThunk, type PayloadAction } from '@reduxjs/toolkit';
+import { type User, type AuthState, type LoginCredentials, Permission } from '../../types';
 import { authApi } from '../../services/api/auth';
 import { SECURITY_CONFIG } from '../../constants/config';
 
